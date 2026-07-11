@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle Tournament</title>
+  <link rel="stylesheet" href="css/index.css">
+
+</head>
+<body>
+
+  <header>
+    <h1>BATTLE TOURNAMENT</h1>
+    <p>
+      Free Fire MAX Custom Room
+    </p>
+  </header>
+
+  <section class="card">
+    <h2>📅 Tournament Details</h2>
+    <p>
+      <b>Date:</b> 15 July 2026
+    </p>
+    <p>
+      <b>Time:</b> 8:00 PM
+    </p>
+    <p>
+      <b>Mode:</b> Squad
+    </p>
+    <p>
+      <b>Entry Fee:</b> ₹50
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>💳 Entry Fee Payment</h2>
+
+    <img src="upi-qr.jpg" width="220" alt="UPI QR">
+
+    <p>
+      <b>UPI ID:</b> 6284232450@fam
+    </p>
+
+    <p>
+      Payment karne ke baad UTR Number niche bhare.
+    </p>
+  </section>
+<section class="card">
+  <h2>🏆 Available Tournaments</h2>
+
+  <div id="tournamentsList">
+    Loading tournaments...
+  </div>
+</section>
+  <section class="card">
+
+    <h2>📝 Registration</h2>
+
+    <form id="registerForm">
+
+      <input type="text" id="playerName" placeholder="Player Name" required>
+
+      <input type="text" id="playerUID" placeholder="Free Fire UID" required>
+
+      <input type="tel" id="mobile" placeholder="Mobile Number" required>
+
+      <input type="text" id="utr" placeholder="UTR Number" required>
+
+<label>Payment Screenshot</label>
+<input type="file" id="paymentScreenshot" accept="image/*" required>
+
+      <button type="submit">Register</button>
+      <p id="successMessage" style="color:lime; display:none;">
+        ✅ Registration Successful!
+      </p>
+    </form>
+
+  </section>
+
+  <section class="card">
+    <h2>📅 Match Details</h2>
+    <p>
+      <strong>Date:</strong> 15 July 2026
+    </p>
+    <p>
+      <strong>Time:</strong> 8:00 PM
+    </p>
+    <p>
+      <strong>Map:</strong> Bermuda
+    </p>
+    <p>
+      <strong>Mode:</strong> Squad
+    </p>
+  </section>
+
+
+  <section class="card">
+<h2>🎮 Room Details</h2>
+
+<p>
+  <b>Room ID:</b>
+  <span id="displayRoomId">123456789</span>
+</p>
+
+<p>
+  <b>Password:</b>
+  <span id="displayRoomPass">9876</span>
+</p>
+   
+<button onclick="loginAdmin()">Login</button>
+</section>
+ <section class="card">
+    <h2>💰 Entry Fee</h2>
+    <p>
+      <strong>Entry Fee:</strong> ₹50
+    </p>
+    <p>
+  <strong>UPI ID:</strong> 6284232450@fam
+    </p>
+
+    
+  
+    
+
+    
+     
+<section class="card">
+  <h2>👥 Registered Players</h2>
+<input
+  type="text"
+  id="searchPlayer"
+  placeholder="Search by Name or UID"
+  onkeyup="searchPlayers()"
+>
+  <h3>Total Players: <span id="totalPlayers">0</span></h3>
+<table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>UID</th>
+        <th>UTR</th>
+      </tr>
+    </thead>
+    <tbody id="playersList"></tbody>
+  </table>
+</section>
+  
+  <section class="card">
+
+    <h2>📞 Contact</h2>
+
+    <p>
+      <strong>WhatsApp:</strong> 7658091227
+    </p>
+
+    <p>
+      <a href="https://wa.me/917658091227" target="_blank">
+        <button>💬 Chat on WhatsApp</button>
+      </a>
+    </p>
+
+  </section>
+
+
+
+  <footer>
+
+    <p>
+      © 2026 Battle Tournament
+    </p>
+
+  </footer>
+  <button id="showRoomBtn">Show Room ID & Password</button>
+
+  <div id="roomDetails" style="display:none; margin-top:15px;">
+    <h3>Room Details</h3>
+    <p>
+  
+      
+    
+    
+      
+    
+  </div>
+
+  <section class="card">
+    <h2>🔐 Admin Panel</h2>
+
+    <input type="password" id="adminPassword" placeholder="Admin Password">
+    <button onclick="loginAdmin()">Login</button>
+<div id="adminPanel" style="display:none;">
+      <input type="text" id="newDate" placeholder="Match Date">
+      <input type="text" id="newTime" placeholder="Match Time">
+    <input type="text" id="newMap" placeholder="Map">
+<input type="text" id="tournamentRoomId" placeholder="Room ID">
+<input type="text" id="tournamentRoomPassword" placeholder="Room Password">
+
+<button onclick="saveMatch()">Save</button>
+    <h2>Create Tournament</h2>
+
+<input type="text" id="tournamentName" placeholder="Tournament Name">
+
+<select id="mode">
+  <option value="Solo">Solo</option>
+  <option value="Duo">Duo</option>
+  <option value="Squad">Squad</option>
+</select>
+
+<input type="date" id="date">
+<input type="time" id="time">
+
+<input type="number" id="entryFee" placeholder="Entry Fee">
+
+<input type="number" id="prizePool" placeholder="Prize Pool">
+
+<input type="number" id="maxPlayers" placeholder="Max Players">
+<input type="text" id="map" placeholder="Map (Bermuda / Kalahari / Purgatory)">
+
+<input type="text" id="roomId" placeholder="Room ID">
+<input type="text" id="roomPassword" placeholder="Room Password">
+<button id="createTournamentBtn">Create Tournament</button>
+<button id="saveTournament">Save Tournament</button>
+      </section>
+<section class="card">
+    <h2>Available Tournaments</h2>
+
+    <div id="tournamentsList"></div>
+
+    <div id="adminRegistrations">
+        <h3>Tournament Players</h3>
+        <div id="playersList"></div>
+    </div>
+
+</section>
+   <script type="module" src="js/index.js"></script>
+</body>
+</html>
